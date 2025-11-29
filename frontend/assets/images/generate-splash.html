@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Splash Image Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #128C7E;
+            text-align: center;
+        }
+        canvas {
+            border: 2px solid #128C7E;
+            border-radius: 10px;
+            display: block;
+            margin: 20px auto;
+            background: #128C7E;
+        }
+        button {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+        }
+        button:hover {
+            background: #128C7E;
+        }
+        .instructions {
+            background: #f0f2f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💬 WhatsApp Splash Image Generator</h1>
+        <canvas id="splashCanvas" width="200" height="200"></canvas>
+        <button onclick="downloadImage()">Download Splash Image</button>
+        <div class="instructions">
+            <h3>Instructions:</h3>
+            <ol>
+                <li>Click "Download Splash Image" button</li>
+                <li>Save the image as <code>splash-icon.png</code></li>
+                <li>Place it in: <code>frontend/assets/images/splash-icon.png</code></li>
+                <li>Restart your Expo dev server</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('splashCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Background
+        ctx.fillStyle = '#128C7E';
+        ctx.fillRect(0, 0, 200, 200);
+        
+        // Draw chat bubble
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        // Main bubble
+        ctx.arc(100, 80, 40, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Chat bubble tail
+        ctx.beginPath();
+        ctx.moveTo(70, 100);
+        ctx.lineTo(60, 110);
+        ctx.lineTo(70, 105);
+        ctx.lineTo(80, 100);
+        ctx.closePath();
+        ctx.fill();
+        
+        // Draw phone icon inside bubble
+        ctx.fillStyle = '#25D366';
+        ctx.fillRect(85, 70, 30, 20);
+        ctx.beginPath();
+        ctx.arc(100, 80, 8, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        
+        // WhatsApp text
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 16px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('WhatsApp', 100, 160);
+        
+        function downloadImage() {
+            const link = document.createElement('a');
+            link.download = 'splash-icon.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+    </script>
+</body>
+</html>
+
